@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import RouteSeo from './seo/RouteSeo';
 import { AuthProvider } from './context/AuthContext';
 import { CompanyAuthProvider } from './context/CompanyAuthContext';
 import { CreatorAuthProvider } from './context/CreatorAuthContext';
@@ -69,6 +70,12 @@ const AuditionGuidelinesPage = lazy(() => import('./pages/public/AuditionGuideli
 const FAQPage = lazy(() => import('./pages/public/FAQPage'));
 const PublicInfoPage = lazy(() => import('./pages/public/PublicInfoPage'));
 const LegalPage = lazy(() => import('./pages/public/LegalPage'));
+const LandingPage = lazy(() => import('./pages/public/SeoPages').then((m) => ({ default: m.LandingPage })));
+const AboutPage = lazy(() => import('./pages/public/SeoPages').then((m) => ({ default: m.AboutPage })));
+const SafetyPage = lazy(() => import('./pages/public/SeoPages').then((m) => ({ default: m.SafetyPage })));
+const ResourcesPage = lazy(() => import('./pages/public/SeoPages').then((m) => ({ default: m.ResourcesPage })));
+const ResourceArticlePage = lazy(() => import('./pages/public/SeoPages').then((m) => ({ default: m.ResourceArticlePage })));
+const NotFoundPage = lazy(() => import('./pages/public/SeoPages').then((m) => ({ default: m.NotFoundPage })));
 
 function App() {
   return (
@@ -76,30 +83,43 @@ function App() {
       <AuthProvider>
         <CompanyAuthProvider>
           <CreatorAuthProvider>
+            <RouteSeo />
             <Suspense fallback={<LoadingFallback />}>
               <Routes>
                 {/* Public Platform Website */}
                 <Route path="/" element={<PublicWebsite />} />
-                <Route path="/home" element={<PublicWebsite />} />
-                <Route path="/website" element={<PublicWebsite />} />
-                <Route path="/landing" element={<PublicWebsite />} />
+                <Route path="/home" element={<Navigate to="/" replace />} />
+                <Route path="/website" element={<Navigate to="/" replace />} />
+                <Route path="/landing" element={<Navigate to="/" replace />} />
                 <Route path="/talents" element={<ExploreTalentPage />} />
                 <Route path="/castings" element={<LiveCastingsPage />} />
                 <Route path="/reels" element={<WatchReelPage />} />
-                <Route path="/watch-reel" element={<WatchReelPage />} />
+                <Route path="/watch-reel" element={<Navigate to="/reels" replace />} />
                 <Route path="/how-it-works" element={<HowItWorksPage />} />
-                <Route path="/plans" element={<PricingPage />} />
+                <Route path="/plans" element={<Navigate to="/pricing" replace />} />
                 <Route path="/pricing" element={<PricingPage />} />
-                <Route path="/membership" element={<PricingPage />} />
+                <Route path="/membership" element={<Navigate to="/pricing" replace />} />
                 <Route path="/guidelines" element={<AuditionGuidelinesPage />} />
                 <Route path="/faq" element={<FAQPage />} />
-                <Route path="/safety" element={<PublicInfoPage page="safety" />} />
+                <Route path="/safety" element={<SafetyPage />} />
                 <Route path="/support" element={<PublicInfoPage page="support" />} />
                 <Route path="/escrow" element={<PublicInfoPage page="escrow" />} />
                 <Route path="/terms" element={<LegalPage doc="terms" />} />
                 <Route path="/privacy" element={<LegalPage doc="privacy" />} />
                 <Route path="/fraud-prevention" element={<PublicInfoPage page="fraud" />} />
                 <Route path="/post-casting" element={<CompanySignup />} />
+
+                {/* SEO landing pages */}
+                <Route path="/actors" element={<LandingPage slug="actors" />} />
+                <Route path="/models" element={<LandingPage slug="models" />} />
+                <Route path="/influencers" element={<LandingPage slug="influencers" />} />
+                <Route path="/ugc-creators" element={<LandingPage slug="ugc-creators" />} />
+                <Route path="/for-brands" element={<LandingPage slug="for-brands" />} />
+                <Route path="/for-casting-directors" element={<LandingPage slug="for-casting-directors" />} />
+                <Route path="/casting-calls" element={<LandingPage slug="casting-calls" />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/resources" element={<ResourcesPage />} />
+                <Route path="/resources/:slug" element={<ResourceArticlePage />} />
 
                 {/* Admin Routes */}
                 <Route path="/login" element={<Login />} />
@@ -165,7 +185,7 @@ function App() {
                 <Route path="/company" element={<Navigate to="/company/dashboard" replace />} />
                 <Route path="/creator" element={<Navigate to="/creator/dashboard" replace />} />
 
-                <Route path="*" element={<Navigate to="/" replace />} />
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
           </CreatorAuthProvider>

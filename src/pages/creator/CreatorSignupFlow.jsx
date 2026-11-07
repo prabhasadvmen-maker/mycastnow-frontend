@@ -4,6 +4,7 @@ import axios from 'axios';
 import { useCreatorAuth } from '../../context/CreatorAuthContext';
 import { CheckCircle2, ChevronRight, ChevronLeft, UploadCloud, AlertCircle, User, CreditCard, ShieldCheck, IndianRupee, Check, Cloud, Tag, X } from 'lucide-react';
 import DownloadReceipt from '../../components/DownloadReceipt';
+import { track } from '../../utils/analytics';
 
 const steps = [
   "Category",
@@ -707,6 +708,7 @@ const CreatorSignupFlow = () => {
         isProfileComplete: true,
         onboardingStep: 10
       });
+      track('creator_profile_complete', { creator_category: prof.primaryCategory });
       navigate('/creator/dashboard');
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to publish profile.');

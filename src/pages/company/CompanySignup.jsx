@@ -4,6 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Lock, Mail, Building2, Globe, MapPin, Briefcase, Image as ImageIcon, Eye, EyeOff, CreditCard, CheckCircle2, AlertCircle, Tag, X } from 'lucide-react';
 import CompanyPendingApproval from './CompanyPendingApproval';
 import DownloadReceipt from '../../components/DownloadReceipt';
+import { track } from '../../utils/analytics';
 
 export default function CompanySignup() {
   const [step, setStep] = useState(1);
@@ -203,6 +204,7 @@ export default function CompanySignup() {
             });
             
             const result = await signup(data);
+            track('client_signup_complete', { pending_approval: !!result?.pendingApproval });
             if (result?.pendingApproval) {
               setPendingApprovalData(result.company || { name: formData.name, email: formData.email });
               setStep(3);

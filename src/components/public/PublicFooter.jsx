@@ -13,7 +13,7 @@ const PublicFooter = () => {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
           {/* Column 1: Brand Info */}
           <div className="md:col-span-2 space-y-4">
-            <Link to="/home" onClick={scrollToTop} className="inline-block h-10">
+            <Link to="/" onClick={scrollToTop} className="inline-block h-10">
               <img src="/mycastnow logo.jpeg" alt="MyCastNow" className="h-9 w-auto object-contain" />
             </Link>
             <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
@@ -50,7 +50,7 @@ const PublicFooter = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/membership" onClick={scrollToTop} className="hover:text-purple-400 transition-colors">
+                <Link to="/pricing" onClick={scrollToTop} className="hover:text-purple-400 transition-colors">
                   Creator Pro Membership
                 </Link>
               </li>
@@ -87,7 +87,7 @@ const PublicFooter = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/plans" onClick={scrollToTop} className="hover:text-purple-400 transition-colors">
+                <Link to="/pricing" onClick={scrollToTop} className="hover:text-purple-400 transition-colors">
                   Agency Plans
                 </Link>
               </li>

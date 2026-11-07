@@ -5,6 +5,7 @@ import { useCreatorAuth } from '../../context/CreatorAuthContext';
 import { ArrowRight, ArrowLeft, ShieldCheck, AlertCircle, Sparkles, Play } from 'lucide-react';
 import CountryPicker from '../../components/CountryPicker';
 import { detectCountry, saveCountry } from '../../utils/countries';
+import { track } from '../../utils/analytics';
 
 // Stylised portrait placeholder (head + shoulders on a soft gradient)
 const Portrait = ({ from, to, skin, hair, shirt, long = false }) => (
@@ -271,6 +272,7 @@ const CreatorLogin = ({ isSignup = false }) => {
     try {
       const res = await verifyOtp(phone, currentOtp, country.dial);
       if (res.success) {
+        track(res.isNewUser ? 'creator_signup_complete' : 'login', { method: 'otp', user_type: 'creator' });
         if (res.isNewUser || !res.creator.isProfileComplete) {
           navigate('/creator/onboarding');
         } else {

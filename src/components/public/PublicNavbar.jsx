@@ -39,7 +39,7 @@ const PublicNavbar = () => {
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/95 border-b border-slate-200/80 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] transition-all">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           {/* Logo */}
-          <Link to="/home" className="flex items-center gap-3 group shrink-0">
+          <Link to="/" className="flex items-center gap-3 group shrink-0">
             <div className="h-12 w-auto flex items-center">
               <img 
                 src="/mycastnow logo.jpeg" 

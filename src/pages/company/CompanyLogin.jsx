@@ -4,6 +4,7 @@ import { Lock, Mail, Eye, EyeOff, Building2 } from 'lucide-react';
 import axios from 'axios';
 import { useCompanyAuth } from '../../context/CompanyAuthContext';
 import CompanyPendingApproval from './CompanyPendingApproval';
+import { track } from '../../utils/analytics';
 
 export default function CompanyLogin() {
   const [email, setEmail] = useState('');
@@ -22,6 +23,7 @@ export default function CompanyLogin() {
 
     try {
       await login(email, password);
+      track('login', { method: 'password', user_type: 'company' });
       navigate('/company/dashboard');
     } catch (err) {
       // Handle 202 – pending approval (login succeeded but not approved)

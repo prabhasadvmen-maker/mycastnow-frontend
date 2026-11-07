@@ -6,6 +6,7 @@ import {
   Briefcase, CheckCircle2, Clock, Sparkles, AlertCircle,
   ExternalLink, ArrowRight, UserCheck, X, Film, Eye
 } from 'lucide-react';
+import { track } from '../../utils/analytics';
 
 const API = import.meta.env.VITE_API_URL;
 
@@ -100,6 +101,7 @@ const CreatorCasting = () => {
       }, { headers });
 
       if (res.data?.success) {
+        track('casting_application_submit', { listing_id: applyCasting._id });
         // Update local state
         setCastings(prev => prev.map(c => {
           if (c._id === applyCasting._id) {
