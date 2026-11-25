@@ -5,7 +5,7 @@ import { ARTICLES } from './content.js';
 const SUFFIX = ' | MyCastNow';
 
 export const PUBLIC_PAGES = [
-  { path: '/', title: 'MyCastNow | Talent Discovery & Casting Platform in India', description: 'Create a talent profile on MyCastNow, showcase your portfolio and explore casting calls. Brands and casting teams can discover actors, models, influencers and creators.', home: true },
+  { path: '/', title: 'Talent Discovery & Casting Platform in India | MyCastNow', description: 'Discover actors, models, influencers and content creators on MyCastNow. Showcase your talent profile and explore relevant casting and brand opportunities.', home: true },
   { path: '/actors', title: 'Actor Profiles & Casting Calls in India' + SUFFIX, description: 'Create an actor profile, showcase your portfolio and showreel, and apply to casting calls from production teams on MyCastNow.', parent: null, name: 'Actors' },
   { path: '/models', title: 'Model Portfolio & Modelling Opportunities' + SUFFIX, description: 'Build a model comp card, share your portfolio and get discovered by brands, agencies and production teams on MyCastNow.', name: 'Models' },
   { path: '/influencers', title: 'Influencer Profiles & Brand Collaborations' + SUFFIX, description: 'List your influencer profile by niche, share your best content and be discovered by brands looking for creator collaborations.', name: 'Influencers' },

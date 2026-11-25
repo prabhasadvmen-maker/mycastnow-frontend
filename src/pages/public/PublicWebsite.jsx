@@ -7,7 +7,7 @@ import {
   Sparkles, Star, Users, Volume2, VolumeX, Zap,
   Camera, Eye, X, Phone, Mail, Globe, Calendar, Share2, Check, ExternalLink, Film, Award, DollarSign, User, Briefcase,
   Lock, Heart, MessageCircle, Send, MoreVertical,
-  Palette, Scissors, Mic, TrendingUp
+  Palette, Scissors, Mic, TrendingUp, HelpCircle, ChevronDown
 } from 'lucide-react';
 import PublicLayout from '../../components/public/PublicLayout';
 
@@ -153,6 +153,28 @@ function HeroCollage({ talents = [] }) {
   );
 }
 
+function FAQItem({ question, answer }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-sm font-bold text-slate-900 hover:bg-slate-50 transition cursor-pointer"
+        aria-expanded={open}
+      >
+        <span>{question}</span>
+        <ChevronDown size={18} className={`shrink-0 text-violet-600 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div className="px-6 pb-5 text-sm leading-relaxed text-slate-600 border-t border-slate-100 pt-4">
+          {answer}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function PublicWebsite() {
   const [data, setData] = useState({ talents: [], castings: [], stats: {}, plans: [], companies: [] });
   const [loading, setLoading] = useState(true);
@@ -253,33 +275,65 @@ export default function PublicWebsite() {
   };
 
   return <PublicLayout>
-    <section className="relative overflow-hidden bg-gradient-to-br from-violet-50 via-white to-sky-50">
-      <div className="absolute -left-20 top-0 h-80 w-80 rounded-full bg-violet-200/40 blur-3xl" /><div className="absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-sky-200/50 blur-3xl" />
+    {/* ══════════════════════════════════════════════════════════
+        HERO SECTION — H1: Talent Discovery Platform in India
+    ══════════════════════════════════════════════════════════ */}
+    <section className="relative overflow-hidden bg-gradient-to-br from-violet-50 via-white to-sky-50" aria-label="Hero – Talent Discovery Platform in India">
+      <div className="absolute -left-20 top-0 h-80 w-80 rounded-full bg-violet-200/40 blur-3xl" />
+      <div className="absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-sky-200/50 blur-3xl" />
       <div className="relative mx-auto max-w-[1240px] px-5 pb-16 pt-12 md:px-8 md:pb-20 md:pt-16">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-8">
-          {/* LEFT COLUMN: HERO TEXT & ACTIONS */}
+          {/* LEFT COLUMN */}
           <div className="flex flex-col justify-center">
             <div className="inline-flex w-fit items-center gap-2 rounded-full border border-violet-200 bg-white/80 py-1.5 pl-2 pr-4 text-[11px] font-bold uppercase tracking-[.2em] text-violet-700 shadow-sm backdrop-blur">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-violet-600 text-white"><Sparkles size={11} /></span>
               Casting <span className="text-violet-300">•</span> Talent <span className="text-violet-300">•</span> Opportunity
             </div>
-            <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.08] tracking-tight text-[#0B2A4A] sm:text-6xl lg:text-[3.6rem] xl:text-[4rem]">
-              Your Talent.<br />
-              <span className="bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">Your Next Big<br />Opportunity.</span>
+
+            {/* PRIMARY H1 — SEO keyword: Talent Discovery Platform in India */}
+            <h1 className="mt-5 text-[1.7rem] font-extrabold leading-[1.08] tracking-tight text-[#0B2A4A] sm:text-3xl lg:text-[2.4rem] xl:text-[2.8rem]">
+              Talent Discovery Platform in India –{' '}
+              <span className="bg-gradient-to-r from-violet-600 to-indigo-500 bg-clip-text text-transparent">
+                Connect Talent with Opportunities
+              </span>
             </h1>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-slate-600">
-              Connect actors, models and creators with casting opportunities that move careers forward.
+
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
+              Discover a smarter way to showcase talent and explore professional connections with MyCastNow — India's casting platform for actors, models, influencers and content creators. Whether you are building your portfolio or searching for the right creative professional, MyCastNow makes talent discovery more accessible and organised.
             </p>
+
+            {/* PRIMARY CTAs */}
             <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
-              <Link to="/creator/signup" className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet-300/60 transition hover:-translate-y-0.5 hover:from-violet-700 hover:to-indigo-700">
-                Join as Talent <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+              <Link
+                to="/creator/signup"
+                aria-label="Join MyCastNow as Talent – Actor Registration Online"
+                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet-300/60 transition hover:-translate-y-0.5 hover:from-violet-700 hover:to-indigo-700"
+              >
+                Join MyCastNow <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
               </Link>
-              <Link to="/castings" className="inline-flex items-center rounded-full border border-violet-200 bg-white px-7 py-3.5 text-sm font-bold text-violet-700 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-400 hover:bg-violet-50">
-                Explore Casting Calls
+              <Link
+                to="/talents"
+                aria-label="Discover Talent – Find Actors and Models in India"
+                className="inline-flex items-center rounded-full border border-violet-200 bg-white px-7 py-3.5 text-sm font-bold text-violet-700 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-400 hover:bg-violet-50"
+              >
+                Discover Talent
+              </Link>
+              <Link
+                to="/company/signup"
+                aria-label="Find Talent for Your Project – Casting Platform for Production Houses"
+                className="inline-flex items-center rounded-full border border-slate-200 bg-white px-7 py-3.5 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50"
+              >
+                Find Talent for Your Project
               </Link>
             </div>
+
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-semibold text-slate-600">
-              {['Verified casting calls', 'Professional portfolio', 'Get discovered by production houses'].map((t) => (
+              {[
+                'Verified casting calls',
+                'Professional portfolio',
+                'Get discovered by production houses',
+                'Casting opportunities for freshers'
+              ].map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-600"><CheckCircle2 size={13} strokeWidth={2.6} /></span>
                   {t}
@@ -297,19 +351,60 @@ export default function PublicWebsite() {
           <span className="hidden h-px flex-1 bg-gradient-to-r from-transparent to-violet-200 sm:block" />
           <span className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-bold text-slate-700 sm:text-sm">
             <Users size={18} className="text-violet-600" />
-            For Actors <span className="text-violet-300">•</span> Models <span className="text-violet-300">•</span> Creators <span className="text-violet-300">•</span> Casting Professionals
+            For Actors <span className="text-violet-300">•</span> Models <span className="text-violet-300">•</span> Influencers <span className="text-violet-300">•</span> Content Creators <span className="text-violet-300">•</span> Casting Professionals
           </span>
           <span className="hidden h-px flex-1 bg-gradient-to-l from-transparent to-violet-200 sm:block" />
         </div>
       </div>
     </section>
-    <section className="relative z-10 mx-auto -mt-8 grid max-w-[1240px] grid-cols-2 gap-3 px-5 md:grid-cols-4 md:px-8">{[[Users, data.stats.artistsCount, 'Creators on platform'], [Building2, data.stats.productionsCount, 'Production partners'], [Clapperboard, data.stats.castingsCount, 'Live casting calls'], [ShieldCheck, data.stats.escrowPayouts, 'Completed payouts']].map(([Icon, amount, label]) => <div key={label} className="rounded-2xl border border-slate-100 bg-white p-4 shadow-lg shadow-slate-200/50 md:p-5"><Icon size={19} className="mb-2 text-violet-600" /><p className="text-xl font-black text-slate-900 md:text-2xl">{loading ? '—' : amount ?? '0'}</p><p className="mt-1 text-[11px] font-semibold text-slate-500 md:text-xs">{label}</p></div>)}</section>
+    {/* STATS STRIP */}
+    <section className="relative z-10 mx-auto -mt-8 grid max-w-[1240px] grid-cols-2 gap-3 px-5 md:grid-cols-4 md:px-8" aria-label="Platform Statistics">
+      {[
+        [Users, data.stats.artistsCount, 'Creators on platform'],
+        [Building2, data.stats.productionsCount, 'Production partners'],
+        [Clapperboard, data.stats.castingsCount, 'Live casting calls'],
+        [ShieldCheck, data.stats.escrowPayouts, 'Completed payouts']
+      ].map(([Icon, amount, label]) => (
+        <div key={label} className="rounded-2xl border border-slate-100 bg-white p-4 shadow-lg shadow-slate-200/50 md:p-5">
+          <Icon size={19} className="mb-2 text-violet-600" />
+          <p className="text-xl font-black text-slate-900 md:text-2xl">{loading ? '—' : amount ?? '0'}</p>
+          <p className="mt-1 text-[11px] font-semibold text-slate-500 md:text-xs">{label}</p>
+        </div>
+      ))}
+    </section>
 
-    {/* ────────────────── POPULAR TALENT CATEGORIES ────────────────── */}
-    <section className="relative z-10 mx-auto max-w-[1400px] px-5 py-20 md:px-8">
+    {/* ══════════════════ DISCOVER MYCASTNOW ══════════════════ */}
+    <section className="relative z-10 mx-auto max-w-[1400px] px-5 py-16 md:px-8" aria-label="About MyCastNow – Talent Discovery Platform">
+      <div className="rounded-3xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-indigo-50 p-8 md:p-12 shadow-sm">
+        <div className="max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-600">Discover MyCastNow</p>
+          <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+            Where Talent Meets Opportunity
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Finding the right talent or the right opportunity can take time. MyCastNow is built around the idea of making connections between talent and people looking for creative professionals easier to explore. The platform serves actors, models, influencers, YouTubers and content creators, as well as brands, casting professionals and production teams seeking talent for suitable projects.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            Whether you are starting your journey or already have experience, a clear and professional profile can help others understand your skills, style and work. By bringing talent discovery into one online destination, MyCastNow helps users present their profiles and explore relevant professional connections.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/creator/signup" className="inline-flex items-center gap-2 rounded-full bg-violet-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-violet-200 hover:bg-violet-700 transition">
+              Create Your Talent Profile <ArrowRight size={14} />
+            </Link>
+            <Link to="/how-it-works" className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white px-5 py-2.5 text-xs font-bold text-violet-700 hover:bg-violet-50 transition">
+              Learn How MyCastNow Works
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* ══════════════════ POPULAR TALENT CATEGORIES ══════════════════ */}
+    <section className="relative z-10 mx-auto max-w-[1400px] px-5 py-20 md:px-8" aria-label="Hire Top Talent by Category – Casting Platform in India">
       <div className="text-center mb-12">
+        <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-600">Talent Marketplace India</p>
         <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Hire Top Talent by Category</h2>
-        <p className="mt-3 text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">Explore our diverse pool of verified professionals ready to bring your creative vision to life.</p>
+        <p className="mt-3 text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">Explore our diverse pool of verified professionals — actors, models, influencers and content creators — ready to bring your creative vision to life. Browse the talent directory and find the right match for your project.</p>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3.5 sm:gap-4">
         {[
@@ -339,11 +434,27 @@ export default function PublicWebsite() {
         ))}
       </div>
     </section>
-    <section id="castings" className="mx-auto max-w-[1400px] px-5 py-20 md:px-8"><div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-violet-600">Open opportunities</p><h2 className="mt-2 text-3xl font-black tracking-tight text-slate-900">Live casting calls</h2><p className="mt-2 text-sm text-slate-500">Current, open projects posted by companies on MyCastNow.</p></div><label className="flex w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 shadow-sm sm:max-w-xs"><Search size={17} className="text-slate-400" /><input value={query} onChange={(e) => setQuery(e.target.value)} className="w-full text-sm outline-none" placeholder="Search role or location" /></label></div>
-      {error ? <div className="mt-8 rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-700">{error}</div> : loading ? <div className="mt-8 grid gap-5 md:grid-cols-3">{[1, 2, 3].map((n) => <div key={n} className="h-72 animate-pulse rounded-3xl bg-slate-100" />)}</div> : castings.length ? <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{castings.map((c) => <article key={c._id} className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-violet-300 hover:shadow-2xl hover:shadow-violet-200/60"><span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-violet-500 via-indigo-500 to-sky-400 opacity-70 transition-opacity group-hover:opacity-100" /><div className="flex items-center justify-between gap-3"><span className="rounded-full bg-violet-50 px-3 py-1 text-[11px] font-bold text-violet-700 ring-1 ring-violet-100">{c.projectType || 'Casting call'}</span><span className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" /></span>LIVE</span></div><div className="mt-5 flex items-start gap-3.5"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-100 to-indigo-100 text-violet-700"><Building2 size={20} /></span><div className="min-w-0"><h3 className="line-clamp-2 text-lg font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-violet-700">{c.title}</h3><p className="mt-1 flex items-center gap-1 text-sm font-medium text-slate-500"><BadgeCheck size={14} className="shrink-0 text-sky-500" /><span className="truncate">{c.company?.name || 'Verified production'}</span></p></div></div><div className="mb-6 mt-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-600">{c.roleType && <span className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 ring-1 ring-slate-200/70"><User size={12} className="text-violet-500" />{c.roleType}</span>}{c.location && <span className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 ring-1 ring-slate-200/70"><MapPin size={12} className="text-violet-500" />{c.location}</span>}</div><div className="mt-auto flex items-end justify-between gap-3 border-t border-dashed border-slate-200 pt-4"><div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pay</p><p className="line-clamp-2 text-sm font-extrabold text-emerald-700">{c.budget || 'Budget on selection'}</p></div><Link to="/castings" className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-violet-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-violet-200 transition group-hover:bg-violet-700">View role <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" /></Link></div></article>)}</div> : <div className="mt-8 rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center"><Clapperboard className="mx-auto text-slate-300" size={38} /><h3 className="mt-3 font-bold text-slate-700">No matching live castings</h3><p className="mt-1 text-sm text-slate-500">Try a different search, or check back for the next verified opportunity.</p></div>}<div className="mt-8 text-center"><Link to="/castings" className="inline-flex items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm font-bold text-violet-700 hover:bg-violet-100">See all live castings <ArrowRight size={16} /></Link></div></section>
+    <section id="castings" className="mx-auto max-w-[1400px] px-5 py-20 md:px-8" aria-label="Live Casting Calls – Acting Opportunities in India">
+      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-600">Casting Platform in India</p>
+          <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-900">Explore Casting Opportunities for Actors and Models</h2>
+          <p className="mt-2 text-sm text-slate-500 max-w-xl">Current, open projects posted by verified production houses on MyCastNow. Actors and models can review each listing, check requirements and apply directly through their creator dashboard. Casting opportunities for freshers and experienced talent alike.</p>
+        </div>
+        <label className="flex w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 shadow-sm sm:max-w-xs">
+          <Search size={17} className="text-slate-400" />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} className="w-full text-sm outline-none" placeholder="Search role or location" aria-label="Search casting calls" />
+        </label>
+      </div>
+      {error ? <div className="mt-8 rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-700">{error}</div> : loading ? <div className="mt-8 grid gap-5 md:grid-cols-3">{[1, 2, 3].map((n) => <div key={n} className="h-72 animate-pulse rounded-3xl bg-slate-100" />)}</div> : castings.length ? <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{castings.map((c) => <article key={c._id} className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-violet-300 hover:shadow-2xl hover:shadow-violet-200/60"><span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-violet-500 via-indigo-500 to-sky-400 opacity-70 transition-opacity group-hover:opacity-100" /><div className="flex items-center justify-between gap-3"><span className="rounded-full bg-violet-50 px-3 py-1 text-[11px] font-bold text-violet-700 ring-1 ring-violet-100">{c.projectType || 'Casting call'}</span><span className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" /></span>LIVE</span></div><div className="mt-5 flex items-start gap-3.5"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-100 to-indigo-100 text-violet-700"><Building2 size={20} /></span><div className="min-w-0"><h3 className="line-clamp-2 text-lg font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-violet-700">{c.title}</h3><p className="mt-1 flex items-center gap-1 text-sm font-medium text-slate-500"><BadgeCheck size={14} className="shrink-0 text-sky-500" /><span className="truncate">{c.company?.name || 'Verified production'}</span></p></div></div><div className="mb-6 mt-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-600">{c.roleType && <span className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 ring-1 ring-slate-200/70"><User size={12} className="text-violet-500" />{c.roleType}</span>}{c.location && <span className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 ring-1 ring-slate-200/70"><MapPin size={12} className="text-violet-500" />{c.location}</span>}</div><div className="mt-auto flex items-end justify-between gap-3 border-t border-dashed border-slate-200 pt-4"><div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pay</p><p className="line-clamp-2 text-sm font-extrabold text-emerald-700">{c.budget || 'Budget on selection'}</p></div><Link to="/castings" className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-violet-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-violet-200 transition group-hover:bg-violet-700">View role <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" /></Link></div></article>)}</div> : <div className="mt-8 rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center"><Clapperboard className="mx-auto text-slate-300" size={38} /><h3 className="mt-3 font-bold text-slate-700">No matching live castings</h3><p className="mt-1 text-sm text-slate-500">Try a different search, or check back for the next verified opportunity.</p></div>}      <div className="mt-8 text-center">
+        <Link to="/castings" className="inline-flex items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm font-bold text-violet-700 hover:bg-violet-100" aria-label="View all casting opportunities in India">
+          View All Casting Opportunities <ArrowRight size={16} />
+        </Link>
+      </div>
+    </section>
 
-    {/* ────────────────── APPROVED PRODUCTION COMPANIES (RIGHT-TO-LEFT INFINITE SLIDER) ────────────────── */}
-    <section className="relative overflow-hidden border-y border-slate-200/80 bg-gradient-to-r from-violet-50/50 via-white to-indigo-50/50 py-16">
+    {/* ══════════════════ APPROVED PRODUCTION COMPANIES ══════════════════ */}
+    <section className="relative overflow-hidden border-y border-slate-200/80 bg-gradient-to-r from-violet-50/50 via-white to-indigo-50/50 py-16" aria-label="Trusted Production Companies – Casting Platform for Production Houses">
       {/* Ambient background glows */}
       <div className="pointer-events-none absolute -left-20 top-1/2 -translate-y-1/2 h-72 w-72 rounded-full bg-violet-200/30 blur-3xl" />
       <div className="pointer-events-none absolute -right-20 top-1/2 -translate-y-1/2 h-72 w-72 rounded-full bg-sky-200/30 blur-3xl" />
@@ -356,10 +467,10 @@ export default function PublicWebsite() {
               <span>Verified Production Partners</span>
             </div>
             <h2 className="mt-2 text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
-              Trusted by India's Top Production Companies
+              Find the Right Talent for Your Brand or Production
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-slate-500">
-              Approved production companies, casting agencies, and OTT studios currently casting on MyCastNow.
+              Approved production companies, casting agencies, and OTT studios currently casting on MyCastNow. A trusted casting platform for production houses across India.
             </p>
           </div>
 
@@ -441,13 +552,13 @@ export default function PublicWebsite() {
         )}
       </div>
     </section>
-    <section className="bg-slate-50 py-20" id="talents">
+    <section className="bg-slate-50 py-20" id="talents" aria-label="Discover Influencers and Content Creators – Actor and Model Database">
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-600">Meet the talent</p>
-            <h2 className="mt-2 text-3xl font-black text-slate-900">Creators ready for their next brief</h2>
-            <p className="mt-2 text-sm text-slate-600">Click any creator card to explore their full portfolio, all high-res photos, physical stats, and commercial booking rates.</p>
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-600">Influencer Discovery Platform India</p>
+            <h2 className="mt-2 text-3xl font-black text-slate-900">Discover Influencers and Content Creators</h2>
+            <p className="mt-2 text-sm text-slate-600 max-w-2xl">Digital creators play an important role in how audiences discover products and ideas. Browse verified actors, models, influencers and content creators. Click any profile to explore their full portfolio, physical stats and booking rates. Brands can find UGC creators for campaigns, while production houses can discover actors and models in India.</p>
           </div>
           {!loading && data.talents.length > 0 && (
             <span className="text-xs font-semibold text-violet-700 bg-violet-100/70 border border-violet-200 px-3.5 py-1.5 rounded-full self-start md:self-auto">
@@ -799,7 +910,253 @@ export default function PublicWebsite() {
       </div>
     </section>
 
-    <section id="how-it-works" className="mx-auto max-w-5xl px-5 py-20 text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-violet-600">Simple by design</p><h2 className="mt-2 text-3xl font-black text-slate-900">From profile to production, without the noise</h2><div className="mt-10 grid gap-5 md:grid-cols-3">{[['01', 'Build your presence', 'Add your craft, work and availability so the right teams can discover you.'], ['02', 'Discover verified work', 'Browse live opportunities and submit directly through your creator dashboard.'], ['03', 'Work with confidence', 'Manage conversations, bookings and payouts in one transparent place.']].map(([number, title, copy]) => <div key={number} className="rounded-3xl border border-slate-200 bg-white p-6 text-left"><span className="text-sm font-black text-violet-600">{number}</span><h3 className="mt-5 text-lg font-black text-slate-900">{title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-500">{copy}</p></div>)}</div></section>
+    {/* ══════════════════ CREATE YOUR PROFESSIONAL TALENT PROFILE ══════════════════ */}
+    <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-8" aria-label="Create Your Professional Talent Profile – Actor Registration Online">
+      <div className="grid gap-10 lg:grid-cols-2 items-center">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-600">Actor Registration Online</p>
+          <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+            Create Your Professional Talent Profile
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Your profile is an important introduction to your work. Actors, models and creators can use a well-presented profile to communicate their experience, skills, interests and creative strengths. Keep your information accurate and your portfolio up to date so that people viewing your profile can understand what you offer.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            A complete talent profile can make it easier for brands, casting professionals and other industry users to assess whether your experience matches a project requirement. Add relevant photographs, showreels, previous work and professional details to stand out.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/creator/signup" className="inline-flex items-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-sm font-bold text-white shadow-md shadow-violet-200 hover:bg-violet-700 transition">
+              Create a Talent Profile <ArrowRight size={15} />
+            </Link>
+            <Link to="/creator/login" className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white px-6 py-3 text-sm font-bold text-violet-700 hover:bg-violet-50 transition">
+              Login to Your Account
+            </Link>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-4">
+          {[
+            { icon: Camera, title: 'Model Portfolio Online', desc: 'Upload high-resolution photos and showreels to showcase your best work.' },
+            { icon: BadgeCheck, title: 'Verified Profile Badge', desc: 'Get officially verified to build trust with casting professionals and brands.' },
+            { icon: Briefcase, title: 'Casting Opportunities', desc: 'Access live casting calls from verified production houses across India.' },
+            { icon: DollarSign, title: 'Escrow-Protected Pay', desc: 'Receive payments securely through our platform-managed escrow system.' },
+          ].map(({ icon: Icon, title, desc }) => (
+            <div key={title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-violet-200 transition">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-600 mb-3">
+                <Icon size={20} />
+              </span>
+              <h3 className="text-sm font-black text-slate-900">{title}</h3>
+              <p className="mt-1 text-xs text-slate-500 leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* ══════════════════ HOW MYCASTNOW WORKS ══════════════════ */}
+    <section id="how-it-works" className="bg-gradient-to-br from-violet-50 via-white to-indigo-50 py-20" aria-label="How MyCastNow Works – Casting Platform in India">
+      <div className="mx-auto max-w-5xl px-5 text-center">
+        <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-600">Simple by design</p>
+        <h2 className="mt-2 text-3xl font-black text-slate-900">How MyCastNow Works</h2>
+        <p className="mt-3 text-sm text-slate-600 max-w-2xl mx-auto">
+          Getting started should begin with understanding what you want to achieve on the platform. A simple journey from registration to professional connections — designed for talent and businesses alike.
+        </p>
+        <div className="mt-10 grid gap-5 md:grid-cols-4">
+          {[
+            ['01', Briefcase, 'Choose Your Journey', 'Select the relevant account type — talent creator or production company — and begin your registration.'],
+            ['02', User, 'Complete Your Profile', 'Add accurate profile details, portfolio photos, showreels and professional experience to present your work.'],
+            ['03', Search, 'Explore Opportunities', 'Browse verified casting calls, talent profiles and brand collaboration opportunities available on the platform.'],
+            ['04', ShieldCheck, 'Connect with Confidence', 'Manage conversations, bookings and escrow-protected payouts in one transparent, secure place.'],
+          ].map(([number, Icon, title, copy]) => (
+            <div key={number} className="rounded-3xl border border-slate-200 bg-white p-6 text-left shadow-sm hover:shadow-md hover:border-violet-200 transition">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-100 text-violet-600">
+                  <Icon size={18} />
+                </span>
+                <span className="text-sm font-black text-violet-600">{number}</span>
+              </div>
+              <h3 className="text-base font-black text-slate-900">{title}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-slate-500">{copy}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8">
+          <Link to="/how-it-works" className="inline-flex items-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-sm font-bold text-white shadow-md shadow-violet-200 hover:bg-violet-700 transition">
+            Get Started with MyCastNow <ArrowRight size={15} />
+          </Link>
+        </div>
+      </div>
+    </section>
+
+    {/* ══════════════════ WHY CHOOSE MYCASTNOW ══════════════════ */}
+    <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-8" aria-label="Why Choose MyCastNow – Talent Marketplace India">
+      <div className="text-center mb-12">
+        <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-600">Talent Marketplace India</p>
+        <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Why Choose MyCastNow for Talent Discovery?</h2>
+        <p className="mt-3 text-sm text-slate-600 max-w-2xl mx-auto">
+          MyCastNow is focused on bringing talent discovery and professional connections into one platform experience. The best results come when users keep information current, provide authentic portfolio material and follow safe, professional communication practices.
+        </p>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          { icon: User, title: 'Talent-Focused Profiles', desc: 'A dedicated online profile gives actors, models and creators a place to present skills and creative work to the right audience.', color: 'bg-violet-50 text-violet-600' },
+          { icon: Search, title: 'Organised Talent Discovery', desc: 'Organised talent categories help brands and production teams make the discovery process easier to navigate across India.', color: 'bg-sky-50 text-sky-600' },
+          { icon: TrendingUp, title: 'Creator & Influencer Platform', desc: 'A well-structured creator profile helps communicate content niche, social channels and collaboration interests to potential brand partners.', color: 'bg-fuchsia-50 text-fuchsia-600' },
+          { icon: ShieldCheck, title: 'Verified & Trusted', desc: 'All talent profiles and production companies go through a verification process to ensure authenticity and professional standards.', color: 'bg-emerald-50 text-emerald-600' },
+          { icon: Building2, title: 'Production House Network', desc: 'Connect with approved casting agencies, OTT studios and production houses actively casting on MyCastNow across India.', color: 'bg-amber-50 text-amber-600' },
+          { icon: DollarSign, title: 'Secure Escrow Payments', desc: 'Platform-managed escrow payments protect both talent and production companies, ensuring transparent and safe transactions.', color: 'bg-rose-50 text-rose-600' },
+        ].map(({ icon: Icon, title, desc, color }) => (
+          <div key={title} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-violet-200 transition-all duration-300">
+            <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ${color} mb-4`}>
+              <Icon size={22} />
+            </span>
+            <h3 className="text-base font-black text-slate-900">{title}</h3>
+            <p className="mt-2 text-xs leading-relaxed text-slate-500">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* ══════════════════ BUILD YOUR PRESENCE — GEO SECTION ══════════════════ */}
+    <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-violet-950 to-indigo-950 py-20" aria-label="Build Your Presence in India's Talent and Creator Community">
+      <div className="pointer-events-none absolute -left-20 top-0 h-80 w-80 rounded-full bg-violet-500/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl" />
+      <div className="relative mx-auto max-w-[1400px] px-5 md:px-8">
+        <div className="grid gap-10 lg:grid-cols-2 items-center">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-400">Online Casting Platform India</p>
+            <h2 className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl">
+              Build Your Presence in India's Talent and Creator Community
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+              India has a diverse creative ecosystem spanning films, television, advertising, fashion, social media and digital production. MyCastNow aims to serve this wider talent discovery ecosystem by helping users explore relevant profiles and professional connections.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-400">
+              Whether you are based in Mumbai, Delhi NCR, Noida, Hyderabad, Bengaluru, Pune, Chennai or Kolkata — make sure your profile clearly communicates your skills, experience and availability. Location-specific opportunities should always be checked against the actual project requirements.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link to="/talents" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-md hover:bg-slate-100 transition">
+                Explore Talent Categories <ArrowRight size={15} />
+              </Link>
+              <Link to="/creator/signup" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-bold text-white hover:bg-white/20 transition">
+                About MyCastNow
+              </Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { city: 'Mumbai', desc: 'Film & OTT Hub' },
+              { city: 'Delhi NCR', desc: 'Advertising & Fashion' },
+              { city: 'Noida', desc: 'Digital Content' },
+              { city: 'Hyderabad', desc: 'Tollywood & OTT' },
+              { city: 'Bengaluru', desc: 'Brand Campaigns' },
+              { city: 'Pune', desc: 'Marathi & Hindi Films' },
+            ].map(({ city, desc }) => (
+              <Link
+                key={city}
+                to={`/talents?location=${encodeURIComponent(city)}`}
+                className="rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 hover:border-violet-400/40 transition group"
+              >
+                <div className="flex items-center gap-2 mb-1">
+                  <MapPin size={14} className="text-violet-400" />
+                  <span className="text-sm font-black text-white group-hover:text-violet-300 transition">{city}</span>
+                </div>
+                <p className="text-xs text-slate-400">{desc}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* ══════════════════ FAQ SECTION — AEO ══════════════════ */}
+    <section className="mx-auto max-w-4xl px-5 py-20 md:px-8" aria-label="Frequently Asked Questions About MyCastNow">
+      <div className="text-center mb-12">
+        <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-600">Got Questions?</p>
+        <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-900">Frequently Asked Questions About MyCastNow</h2>
+        <p className="mt-3 text-sm text-slate-600">Everything you need to know about India's talent discovery and casting platform.</p>
+      </div>
+      <div className="space-y-3">
+        {[
+          {
+            q: 'What is MyCastNow?',
+            a: 'MyCastNow is a talent discovery and casting platform for actors, models, influencers and content creators in India, helping them showcase their work and explore relevant professional connections with brands, casting professionals and production houses.'
+          },
+          {
+            q: 'Who can use MyCastNow?',
+            a: 'The platform is intended for talent such as actors, models, influencers and content creators, as well as brands, casting agencies and production professionals seeking creative talent. Check the website for currently supported user types and registration requirements.'
+          },
+          {
+            q: 'How can actors and models join MyCastNow?',
+            a: 'Visit the registration or sign-up page and follow the current instructions. Prepare accurate profile details and relevant portfolio material — including photos, showreels and experience — before registering as a talent creator.'
+          },
+          {
+            q: 'Can influencers and content creators showcase their work?',
+            a: 'Yes. Creators can build a profile on MyCastNow to present their content niche, social channels, portfolio examples and collaboration interests to potential brand partners and production teams.'
+          },
+          {
+            q: 'How can brands discover talent on MyCastNow?',
+            a: 'Businesses can review the platform\'s talent directory and business enquiry options. Use the available search and filtering features to find actors, models, influencers and content creators that match your project requirements.'
+          },
+          {
+            q: 'Are casting opportunities available for freshers?',
+            a: 'Yes. MyCastNow lists casting opportunities for both freshers and experienced talent. Review each listing carefully — check the project description, requirements, location and timelines before applying through your creator dashboard.'
+          },
+          {
+            q: 'Does MyCastNow provide guaranteed casting or brand opportunities?',
+            a: 'No platform can guarantee selection, paid work or brand collaborations. MyCastNow provides a discovery and connection platform. Users should review each opportunity and its conditions carefully before proceeding.'
+          },
+          {
+            q: 'How can I contact MyCastNow?',
+            a: 'Visit the official Contact page on mycastnow.com for the latest contact details and enquiry options. You can also reach the team via email or phone listed in the footer.'
+          },
+        ].map(({ q, a }, idx) => (
+          <FAQItem key={idx} question={q} answer={a} />
+        ))}
+      </div>
+    </section>
+
+    {/* ══════════════════ FINAL CTA — START YOUR JOURNEY ══════════════════ */}
+    <section className="relative overflow-hidden bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-700 py-20" aria-label="Start Your Journey with MyCastNow">
+      <div className="pointer-events-none absolute -left-20 top-0 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
+      <div className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white mb-6">
+          <Sparkles size={13} /> Get Started Today
+        </div>
+        <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Start Your Journey with MyCastNow
+        </h2>
+        <p className="mt-4 text-sm leading-relaxed text-violet-100 sm:text-base max-w-2xl mx-auto">
+          Whether you want to showcase your creative work or discover talent for an upcoming project, MyCastNow invites you to explore the platform. Create a strong first impression with accurate information, a relevant portfolio and a clear understanding of your goals.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            to="/creator/signup"
+            aria-label="Join MyCastNow – Actor Registration Online India"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-violet-700 shadow-lg hover:bg-violet-50 transition hover:-translate-y-0.5"
+          >
+            Join MyCastNow <ArrowRight size={15} />
+          </Link>
+          <Link
+            to="/talents"
+            aria-label="Explore Talent – Find Actors and Models in India"
+            className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-bold text-white hover:bg-white/20 transition hover:-translate-y-0.5"
+          >
+            Explore Talent
+          </Link>
+          <Link
+            to="/company/signup"
+            aria-label="Discuss Your Project – Casting Platform for Production Houses"
+            className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-bold text-white hover:bg-white/20 transition hover:-translate-y-0.5"
+          >
+            Discuss Your Project
+          </Link>
+        </div>
+        <p className="mt-6 text-xs text-violet-200">
+          Trusted by actors, models, influencers and production houses across India • Greater Noida, NX One
+        </p>
+      </div>
+    </section>
 
     {/* ── TALENT DETAILS & ALL PORTFOLIO PHOTOS MODAL ── */}
     {selectedTalentModal && (
