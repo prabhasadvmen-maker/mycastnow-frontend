@@ -355,23 +355,29 @@ export const LANDING_PAGES = {
 };
 
 export const ABOUT_CONTENT = {
-  h1: 'About MyCastNow',
-  intro: 'MyCastNow is a talent discovery and casting platform for actors, models, influencers and content creators in India. It helps talent present professional profiles while brands and casting teams discover them.',
+  h1: 'About MyCastNow - India\'s Premier Talent Discovery Platform',
+  intro: 'MyCastNow is India\'s premier talent discovery and casting platform connecting actors, models, influencers and content creators with verified casting opportunities from production houses, OTT studios and brands. We provide a transparent, escrow-protected marketplace for talent and industry professionals to connect directly.',
   sections: [
-    { h2: 'What we do', body: ['We provide creator profiles and portfolios, a searchable talent directory, a live casting calls page and a company dashboard for shortlisting and managing hires.'] },
-    { h2: 'Who we serve', body: ['Actors, models, influencers, UGC and content creators, voice artists and other creative talent, and the brands, production houses, agencies and casting directors who work with them.'] },
-    { h2: 'How we approach trust', body: ['We review company registrations, publish safety and fraud prevention guidance, and ask talent never to pay for auditions or share OTPs. Read our safety, escrow and fraud prevention pages for details.'] },
-    { h2: 'Company information', body: [`MyCastNow is operated by MyCastNow Technologies India Pvt Ltd, Greater Noida, India. You can reach us at info@mycastnow.com.`] },
+    { h2: 'What we do', body: ['We provide verified creator profiles and portfolios, a searchable talent directory, live casting calls page and company dashboard for shortlisting and managing hires. Our platform serves actors, models, influencers, UGC creators, voice artists and other creative talent across India.'] },
+    { h2: 'Who we serve', body: ['Actors, models, influencers, UGC and content creators, voice artists, dancers and other creative talent, and the brands, production houses, agencies and casting directors who work with them across film, OTT, advertising and digital content industries.'] },
+    { h2: 'How we approach trust', body: ['We review company registrations, publish safety and fraud prevention guidance, and ask talent never to pay for auditions or share OTPs. Read our safety, escrow and fraud prevention pages for details. We are committed to creating a safe, transparent environment for all users.'] },
+    { h2: 'Company information', body: [`MyCastNow is operated by MyCastNow Technologies India Pvt Ltd, Greater Noida, India. You can reach us at info@mycastnow.com or +91-9918309983. Our platform serves users nationally across India with city-level relevance in Mumbai, Delhi NCR, Noida, Hyderabad, Bengaluru, Pune, Chennai and Kolkata.`] },
+    { h2: 'Our mission', body: ['To democratize talent discovery by providing a direct connection between verified creative professionals and industry opportunities, eliminating middlemen and ensuring transparent, escrow-protected transactions.'] }
   ],
   faqs: [
-    { q: 'What is MyCastNow?', a: 'A talent discovery and casting platform for actors, models, influencers and content creators, and for the brands and casting teams who work with them.' },
-    { q: 'How do I contact MyCastNow?', a: 'Email info@mycastnow.com or use the support page.' },
+    { q: 'What is MyCastNow?', a: 'MyCastNow is India\'s premier talent discovery and casting platform connecting actors, models, influencers and content creators with verified casting opportunities from production houses, OTT studios and brands. We provide a transparent, escrow-protected marketplace for talent and industry professionals to connect directly.' },
+    { q: 'How do I contact MyCastNow?', a: 'Email info@mycastnow.com or call +91-9918309983. You can also use the support page at https://mycastnow.com/support. Our office is located in Greater Noida, Uttar Pradesh, India.' },
+    { q: 'Is MyCastNow free for talent?', a: 'Talent can register and create a basic profile for free. Premium membership plans with additional features such as unlimited portfolio uploads, verified badge and featured placement are available at https://mycastnow.com/pricing.' },
+    { q: 'How are payments protected?', a: 'The platform uses an escrow-protected payment system where production houses deposit funds upfront, which are released to talent only after project deliverables are met. Read more at https://mycastnow.com/escrow.' },
+    { q: 'What cities do you serve?', a: 'MyCastNow serves users nationally across India with city-level relevance in Mumbai, Delhi NCR, Noida, Hyderabad, Bengaluru, Pune, Chennai and Kolkata. Our platform is accessible from anywhere in India.' },
+    { q: 'Are there casting opportunities for freshers?', a: 'Yes. MyCastNow lists casting opportunities for both freshers and experienced talent. Each listing includes project description, requirements, location and timelines. We believe in providing equal opportunities to all verified talent.' }
   ],
   related: [
     { label: 'How it works', to: '/how-it-works' },
     { label: 'Safety', to: '/safety' },
     { label: 'Resources', to: '/resources' },
     { label: 'Contact support', to: '/support' },
+    { label: 'Pricing plans', to: '/pricing' }
   ],
 };
 

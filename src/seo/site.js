@@ -13,12 +13,25 @@ export const BRAND = {
   name: 'MyCastNow',
   legalName: 'MyCastNow Technologies India Pvt Ltd',
   email: 'info@mycastnow.com',
+  phone: '+91-9918309983',
   description:
-    'MyCastNow is a talent discovery and casting platform for actors, models, influencers and content creators, helping talent showcase professional profiles while brands and casting teams explore creator and talent profiles.',
+    'MyCastNow is India\'s premier talent discovery and casting platform connecting actors, models, influencers and content creators with verified casting opportunities from production houses, OTT studios and brands. No middlemen, 100% escrow protected.',
   logoPath: '/mycastnow%20logo.jpeg',
-  // Replace with a dedicated 1200x630 image (e.g. /social-cover.jpg) once one exists.
   socialImagePath: '/mycastnow%20logo.jpeg',
   locale: 'en_IN',
+  address: {
+    street: 'NX One',
+    city: 'Greater Noida',
+    state: 'Uttar Pradesh',
+    country: 'India',
+    postalCode: '201306'
+  },
+  sameAs: [
+    'https://instagram.com/mycastnow',
+    'https://youtube.com/mycastnow',
+    'https://linkedin.com/company/mycastnow',
+    'https://twitter.com/mycastnow'
+  ]
 };
 
 export const absoluteUrl = (path = '/') => `${SITE_URL}${path === '/' ? '/' : path}`;

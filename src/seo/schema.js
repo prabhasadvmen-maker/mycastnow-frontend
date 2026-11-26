@@ -11,7 +11,19 @@ export const organizationSchema = () => ({
   url: absoluteUrl('/'),
   logo: { '@type': 'ImageObject', url: `${SITE_URL}${BRAND.logoPath}` },
   email: BRAND.email,
+  telephone: BRAND.phone,
   description: BRAND.description,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: BRAND.address?.street,
+    addressLocality: BRAND.address?.city,
+    addressRegion: BRAND.address?.state,
+    postalCode: BRAND.address?.postalCode,
+    addressCountry: 'IN'
+  },
+  sameAs: BRAND.sameAs,
+  areaServed: 'IN',
+  knowsAbout: ['Talent Discovery', 'Casting Platform', 'Actor Portfolio', 'Model Portfolio', 'Influencer Discovery', 'UGC Creator Platform']
 });
 
 export const websiteSchema = () => ({
@@ -22,6 +34,34 @@ export const websiteSchema = () => ({
   description: BRAND.description,
   inLanguage: 'en-IN',
   publisher: { '@id': orgId },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE_URL}/talents?q={search_term_string}`
+    },
+    'query-input': 'required name=search_term_string'
+  }
+});
+
+export const serviceSchema = () => ({
+  '@type': 'Service',
+  name: 'Talent Discovery & Casting Platform',
+  description: BRAND.description,
+  provider: { '@id': orgId },
+  serviceType: 'Casting Platform',
+  areaServed: 'IN',
+  audience: {
+    '@type': 'Audience',
+    name: 'Actors, Models, Influencers, Content Creators, Production Houses, Brands'
+  },
+  offers: {
+    '@type': 'Offer',
+    name: 'Talent Profile & Casting Services',
+    price: '0',
+    priceCurrency: 'INR',
+    validFrom: '2024-01-01'
+  }
 });
 
 export const breadcrumbSchema = (items) => ({
@@ -68,7 +108,9 @@ export const breadcrumbTrail = (page) => {
 // Builds the complete JSON-LD graph for a registry page (+ optional FAQs).
 export const buildGraph = (page, faqs) => {
   const graph = [];
-  if (page.home) graph.push(organizationSchema(), websiteSchema());
+  if (page.home) {
+    graph.push(organizationSchema(), websiteSchema(), serviceSchema());
+  }
   if (!page.home) graph.push(breadcrumbSchema(breadcrumbTrail(page)));
   if (page.article) graph.push(articleSchema(page));
   if (faqs && faqs.length) graph.push(faqSchema(faqs));
